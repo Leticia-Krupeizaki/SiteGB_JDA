@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import type { ComponentType, ReactNode, SVGProps } from 'react';
+import { BusinessHours } from '@/components/contact/BusinessHours';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Container } from '@/components/ui/Container';
@@ -130,6 +131,7 @@ export default function ContatoPage() {
                 </span>
                 <span className="block">CEP {site.address.postalCode}</span>
               </address>
+              <BusinessHours />
               <div className="mt-auto flex flex-col gap-3 pt-8">
                 <ButtonLink href={maps.directionsUrl} external>
                   Como chegar
