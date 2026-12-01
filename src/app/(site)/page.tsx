@@ -35,7 +35,7 @@ export default async function HomePage() {
       <Hero />
 
       {/* Quem somos */}
-      <section aria-labelledby="quem-somos" className="pb-16 sm:pb-24">
+      <section aria-labelledby="quem-somos" className="pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16">
         {/*
          * Foto da turma em faixa larga. No computador o título fica por cima, sobre um
          * degradê escuro; no celular a foto aparece inteira e o título vem logo abaixo.
