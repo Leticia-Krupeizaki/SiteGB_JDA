@@ -5,10 +5,8 @@ import { ContactCTA } from '@/components/home/ContactCTA';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Container } from '@/components/ui/Container';
 import { PhotoPlaceholder } from '@/components/ui/PhotoPlaceholder';
-import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SitePhoto } from '@/components/ui/SitePhoto';
 import { site } from '@/config/site';
-import { benefits } from '@/data/benefits';
 import { history } from '@/data/history';
 import { structurePhotos, structureText } from '@/data/structure-photos';
 import { getSiteImages } from '@/lib/content/site-images';
@@ -103,20 +101,7 @@ export default async function SobrePage() {
 
       <LegacySection />
 
-      <section className="bg-gb-line/60 py-16 sm:py-20">
-        <Container>
-          <SectionHeading title="O que se treina além da técnica" />
-          <dl className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.map((benefit) => (
-              <div key={benefit.title} className="border-t border-gb-ink/20 py-4">
-                <dt className="font-display text-2xl font-bold uppercase text-gb-navy">{benefit.title}</dt>
-                <dd className="mt-1 text-gb-mute">{benefit.description}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
-
+      {/* Os benefícios (defesa pessoal, condicionamento...) ficam só na página inicial, em "O que é Jiu-Jitsu?". */}
       <ContactCTA />
     </>
   );
