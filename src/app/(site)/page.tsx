@@ -47,7 +47,7 @@ export default async function HomePage() {
               image={unitPhoto}
               sizes="100vw"
               className="w-full lg:absolute lg:inset-0 lg:h-full"
-              imageClassName="h-auto w-full lg:h-full lg:object-cover lg:object-[center_40%]"
+              imageClassName="h-auto w-full lg:h-full lg:object-cover lg:object-top"
             />
           ) : (
             <PhotoPlaceholder label="Foto da unidade a definir" className="aspect-[16/7] w-full lg:absolute lg:inset-0 lg:aspect-auto lg:h-full" />

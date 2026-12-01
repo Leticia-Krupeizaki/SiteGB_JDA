@@ -1,6 +1,6 @@
 import type { StaticImageData } from 'next/image';
 import schoolLogo from '@/assets/marca/logo-escola-jda.png';
-import unitPhoto from '@/assets/home/unidade-turma-tatame.webp';
+import unitPhoto from '@/assets/home/unidade-turma-fim-de-aula.webp';
 import beyondMatPhoto from '@/assets/programas/alem-do-tatame-confraternizacao.webp';
 import flavioPhoto from '@/assets/professores/flavio-souza.webp';
 import renanPhoto from '@/assets/professores/renan-antunes-de-sa.webp';
@@ -42,7 +42,7 @@ export const siteImageSlots: SiteImageSlot[] = [
     hint: 'Página inicial, seção "Somos…". Horizontal, aparece inteira, sem corte (até 1600 px).',
     image: {
       src: unitPhoto,
-      alt: 'Alunos e professores da Gracie Barra Jardim das Américas reunidos no tatame, de kimonos azuis e brancos, com o retrato do Mestre Carlos Gracie Jr. ao fundo',
+      alt: 'Turma da Gracie Barra Jardim das Américas reunida no tatame no fim da aula, de kimonos azuis, brancos e rosa, com o retrato do Mestre Carlos Gracie Jr. ao fundo',
     },
   },
   {
