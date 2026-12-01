@@ -5,13 +5,12 @@ import { ContactCTA } from '@/components/home/ContactCTA';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Container } from '@/components/ui/Container';
 import { PhotoPlaceholder } from '@/components/ui/PhotoPlaceholder';
-import { PlaceholderNotice } from '@/components/ui/PlaceholderNotice';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SitePhoto } from '@/components/ui/SitePhoto';
 import { site } from '@/config/site';
 import { benefits } from '@/data/benefits';
 import { history } from '@/data/history';
-import { structurePhotos } from '@/data/structure-photos';
+import { structurePhotos, structureText } from '@/data/structure-photos';
 import { getSiteImages } from '@/lib/content/site-images';
 
 export const metadata: Metadata = {
@@ -83,13 +82,22 @@ export default async function SobrePage() {
       </section>
 
       <section className="border-t border-gb-line py-16 sm:py-20">
-        <Container className="space-y-6">
-          <SectionHeading title="Estrutura" />
-          {/* Fotos do espaço: src/data/structure-photos.ts. */}
-          <div>
+        <Container>
+          {/* Texto e fotos do espaço: src/data/structure-photos.ts. */}
+          <div id="estrutura-texto" className="grid gap-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
+            <div>
+              <h2 className="font-display text-4xl font-bold uppercase sm:text-5xl">Estrutura</h2>
+              <p className="mt-4 font-display text-2xl font-bold text-balance text-gb-red uppercase sm:text-3xl">{structureText.lead}</p>
+            </div>
+            <div className="space-y-4 text-lg leading-relaxed lg:pt-2">
+              {structureText.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+          <div className="mt-10">
             <StructureShowcase photos={structurePhotos} />
           </div>
-          <PlaceholderNotice>descrição do espaço, com material oficial.</PlaceholderNotice>
         </Container>
       </section>
 

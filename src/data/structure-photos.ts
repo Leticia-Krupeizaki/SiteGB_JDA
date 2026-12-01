@@ -9,6 +9,19 @@ import areaExterna from '@/assets/estrutura/7-area-externa.webp';
 import espacoEnvidracado from '@/assets/estrutura/8-espaco-envidracado.webp';
 
 /**
+ * Texto da seção "Estrutura", escrito a partir do que o site já conta (história da
+ * casa da família, valores, acolhimento). Aprovado em 01/12/2026.
+ */
+export const structureText = {
+  lead: 'Uma casa de família que virou casa do Jiu-Jitsu.',
+  paragraphs: [
+    'Nossa escola nasceu dentro de uma história de família. A casa, conquistada há muitos anos pelo pai de Fabio, nosso fundador, ganhou um novo propósito e abriu as portas para receber outras famílias, agora unidas pelo Jiu-Jitsu.',
+    'Temos, logo na entrada, uma recepção acolhedora; para os treinos, dois tatames; e, para antes e depois dos treinos, espaços para os alunos descansarem e socializarem, inclusive uma área ao ar livre.',
+    'Um espaço feito para aprender, conviver e evoluir juntos, onde irmandade, integridade e desenvolvimento estão nas paredes e, principalmente, no tatame.',
+  ],
+};
+
+/**
  * Fotos da seção "Estrutura" (página A academia), na ordem da grade.
  * Arquivos em src/assets/estrutura/ (fotos do cliente, 27/11/2026).
  * `label` é o nome do espaço mostrado na foto (conferidos com o cliente em 01/12/2026).
