@@ -35,11 +35,6 @@ export const siteImageSlots: SiteImageSlot[] = [
     hint: 'A academia, ao lado do texto da história. Vertical fica melhor (até 1600 px).',
     image: history.photo,
   },
-  ...[1, 2, 3].map((n) => ({
-    key: `sobre-estrutura-${n}`,
-    hint: `A academia, Estrutura (foto ${n}). Fotos do espaço, cortadas em 4:3, lado a lado (até 1600 px).`,
-    image: null,
-  })),
   {
     key: 'programas-alem-do-tatame',
     hint: 'Programas, abaixo de "Muito além do tatame". Horizontal, cortada em 4:3 (até 1600 px).',

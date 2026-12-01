@@ -39,7 +39,8 @@ Todo o conteúdo fica no código; cada mudança é um commit seguido de deploy.
 
 | O quê | Onde |
 |---|---|
-| Fotos do site (topo, unidade, estrutura, professores, legado, selo, logo) | arquivo em `src/assets/` + `src/data/site-images.ts` |
+| Fotos do site (topo, unidade, professores, legado, selo, logo) | arquivo em `src/assets/` + `src/data/site-images.ts` |
+| Fotos da Estrutura (página A academia) | arquivo em `src/assets/estrutura/` + `src/data/structure-photos.ts` |
 | Carrossel de fotos do topo da página inicial | arquivo em `src/assets/home/` + `src/data/hero-photos.ts` |
 | Fotos do mural | arquivo em `public/fotos/mural/` + `src/data/mural.ts` |
 | Professores (frase, credenciais, biografia) | `src/data/instructors.ts` |

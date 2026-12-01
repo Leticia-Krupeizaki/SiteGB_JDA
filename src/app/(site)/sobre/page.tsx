@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { LegacySection } from '@/components/about/LegacySection';
+import { StructureShowcase } from '@/components/about/StructureShowcase';
 import { ContactCTA } from '@/components/home/ContactCTA';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Container } from '@/components/ui/Container';
@@ -10,6 +11,7 @@ import { SitePhoto } from '@/components/ui/SitePhoto';
 import { site } from '@/config/site';
 import { benefits } from '@/data/benefits';
 import { history } from '@/data/history';
+import { structurePhotos } from '@/data/structure-photos';
 import { getSiteImages } from '@/lib/content/site-images';
 
 export const metadata: Metadata = {
@@ -26,7 +28,6 @@ function Emphasis({ text }: { text: string }) {
 export default async function SobrePage() {
   const images = await getSiteImages();
   const historyPhoto = images['sobre-historia'];
-  const structurePhotos = [1, 2, 3].flatMap((n) => images[`sobre-estrutura-${n}`] ?? []);
 
   return (
     <>
@@ -84,16 +85,11 @@ export default async function SobrePage() {
       <section className="border-t border-gb-line py-16 sm:py-20">
         <Container className="space-y-6">
           <SectionHeading title="Estrutura" />
-          {structurePhotos.length > 0 && (
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {structurePhotos.map((photo) => (
-                <li key={photo.src.src}>
-                  <SitePhoto image={photo} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="aspect-[4/3] h-auto w-full object-cover" />
-                </li>
-              ))}
-            </ul>
-          )}
-          <PlaceholderNotice>{structurePhotos.length > 0 ? 'descrição do espaço, com material oficial.' : 'fotos e descrição do espaço, com material oficial.'}</PlaceholderNotice>
+          {/* Fotos do espaço: src/data/structure-photos.ts. */}
+          <div>
+            <StructureShowcase photos={structurePhotos} />
+          </div>
+          <PlaceholderNotice>descrição do espaço, com material oficial.</PlaceholderNotice>
         </Container>
       </section>
 
