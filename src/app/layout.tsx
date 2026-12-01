@@ -40,7 +40,8 @@ const shareDescription = `Escola oficial Gracie Barra, certificada Premium. Jiu-
 export const metadata: Metadata = {
   title: {
     default: shareTitle,
-    template: `%s | ${site.name}`,
+    // Nome curto depois do título da página, para o título inteiro caber na busca do Google (~60 caracteres).
+    template: `%s | ${site.shortName}`,
   },
   description: shareDescription,
   metadataBase: new URL(siteUrl),

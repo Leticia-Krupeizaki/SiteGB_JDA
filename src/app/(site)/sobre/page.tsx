@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { LegacySection } from '@/components/about/LegacySection';
 import { StructureShowcase } from '@/components/about/StructureShowcase';
 import { ContactCTA } from '@/components/home/ContactCTA';
@@ -11,11 +12,11 @@ import { history } from '@/data/history';
 import { structurePhotos, structureText } from '@/data/structure-photos';
 import { getSiteImages } from '@/lib/content/site-images';
 
-export const metadata: Metadata = {
-  title: 'A Academia',
-  description: `Conheça a ${site.name}, unidade de Jiu-Jitsu em Curitiba–PR.`,
-  alternates: { canonical: '/sobre' },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Academia de Jiu-Jitsu em Curitiba',
+  description: `Conheça a ${site.name}: nossa história, a estrutura com dois tatames e o legado Gracie Barra. Jiu-Jitsu para todos em Curitiba–PR.`,
+  path: '/sobre',
+});
 
 /** Trechos entre *asteriscos* no texto do cliente viram itálico (destaques do original). */
 function Emphasis({ text }: { text: string }) {

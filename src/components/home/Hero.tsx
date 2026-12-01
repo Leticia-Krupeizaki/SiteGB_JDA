@@ -63,12 +63,13 @@ export async function Hero() {
       )}
       <div className="mx-auto flex min-h-[34rem] max-w-6xl px-4 py-16 sm:min-h-[40rem] sm:px-6 lg:px-8">
         <div className="mx-auto my-auto flex w-full max-w-xl flex-col items-center gap-6 text-center lg:mr-0 lg:max-w-[37.5rem]">
-          <p className="animate-rise flex items-center gap-3.5 font-display text-base font-semibold uppercase tracking-[0.2em] text-balance text-gb-line sm:text-lg">
+          {/* Título principal da página (h1, o que o Google lê primeiro): o nome da escola. Os valores logo abaixo são o destaque visual. */}
+          <h1 className="animate-rise flex items-center gap-3.5 font-display text-base font-semibold uppercase tracking-[0.2em] text-balance text-gb-line sm:text-lg">
             <span aria-hidden className="hidden h-0.5 w-10 shrink-0 bg-gb-red sm:block" />
             {site.name}
             <span aria-hidden className="hidden h-0.5 w-10 shrink-0 bg-gb-red sm:block" />
-          </p>
-          <h1 className="animate-rise w-full font-display text-[2.75rem] leading-none font-extrabold uppercase [animation-delay:0.2s] sm:text-[4rem] lg:text-[4.5rem]">
+          </h1>
+          <p className="animate-rise w-full font-display text-[2.75rem] leading-none font-extrabold uppercase [animation-delay:0.2s] sm:text-[4rem] lg:text-[4.5rem]">
             {values.map((word, i) => (
               <span key={word} className="flex items-center justify-between gap-4 border-t border-gb-white/20 py-2.5 last:border-b">
                 <span aria-hidden className="font-display text-xl font-semibold text-gb-red">
@@ -80,7 +81,7 @@ export async function Hero() {
                 </span>
               </span>
             ))}
-          </h1>
+          </p>
           <p className="animate-rise font-display text-2xl font-bold uppercase tracking-wide text-balance [animation-delay:0.35s] sm:text-3xl">
             Transforme sua vida através do <span className="whitespace-nowrap">Jiu-Jitsu.</span>
           </p>

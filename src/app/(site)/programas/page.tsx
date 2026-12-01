@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { ContactCTA } from '@/components/home/ContactCTA';
 import { ProgramList } from '@/components/home/ProgramList';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -7,17 +8,16 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { CurriculumSection } from '@/components/programs/CurriculumSection';
 import { MethodSection } from '@/components/programs/MethodSection';
-import { site } from '@/config/site';
 import { trainingFocuses } from '@/data/programs';
 import { scheduleValidFrom } from '@/data/schedule';
 
 const validFrom = scheduleValidFrom.split('-').reverse().join('/');
 
-export const metadata: Metadata = {
-  title: 'Programas',
-  description: `Turmas de Jiu-Jitsu infantil, adulto, feminino e No-Gi na ${site.name}.`,
-  alternates: { canonical: '/programas' },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Jiu-Jitsu Infantil, Adulto e Feminino',
+  description: 'Turmas de Jiu-Jitsu infantil (GBK), adulto (GB1 e GB2), feminino (GBF) e No-Gi no Jardim das Américas, em Curitiba, com a metodologia oficial Gracie Barra.',
+  path: '/programas',
+});
 
 export default function ProgramasPage() {
   return (

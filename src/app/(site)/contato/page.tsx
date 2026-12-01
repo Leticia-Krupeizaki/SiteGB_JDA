@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import type { ComponentType, ReactNode, SVGProps } from 'react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -7,11 +8,11 @@ import { primaryCta } from '@/config/navigation';
 import { InstagramIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from '@/components/ui/icons';
 import { contact, emailUrl, fullAddress, instagramHandle, maps, phoneUrl, site, whatsappTrialUrl, whatsappUrl } from '@/config/site';
 
-export const metadata: Metadata = {
-  title: 'Contato',
-  description: `${fullAddress}. Fale com a ${site.name} pelo telefone ou WhatsApp ${contact.displayPhone} ou pelo e-mail ${contact.email}.`,
-  alternates: { canonical: '/contato' },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Contato e Aula Experimental',
+  description: `Agende sua aula experimental de Jiu-Jitsu pelo telefone ou WhatsApp ${contact.displayPhone}. ${site.address.street} – ${site.neighborhood}, ${site.city}–${site.state}.`,
+  path: '/contato',
+});
 
 const [emailUser, emailDomain] = contact.email.split('@');
 

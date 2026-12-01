@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { ContactCTA } from '@/components/home/ContactCTA';
 import { ProgramList } from '@/components/home/ProgramList';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -13,12 +14,11 @@ const validFrom = scheduleValidFrom.split('-').reverse().join('/');
 
 /** A aba do dia sai com o dia do build e o navegador corrige para o dia de hoje ao abrir. */
 
-export const metadata: Metadata = {
-  title: 'Horários',
-  description:
-    `Grade de aulas de Jiu-Jitsu da ${site.name}, de segunda a sexta: infantil (GBK), adultos (GB1 e GB2), feminino (GBF) e No-Gi.`,
-  alternates: { canonical: '/horarios' },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Horários das Aulas de Jiu-Jitsu',
+  description: `Grade de aulas de Jiu-Jitsu da ${site.shortName}, em Curitiba, de segunda a sexta: infantil (GBK), adultos (GB1 e GB2), feminino (GBF) e No-Gi.`,
+  path: '/horarios',
+});
 
 export default function HorariosPage() {
   return (

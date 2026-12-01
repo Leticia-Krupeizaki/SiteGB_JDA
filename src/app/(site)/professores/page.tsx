@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { ContactCTA } from '@/components/home/ContactCTA';
 import { InstructorCards } from '@/components/instructors/InstructorCards';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -7,11 +8,11 @@ import { site } from '@/config/site';
 import { instructors } from '@/data/instructors';
 import { getSiteImages } from '@/lib/content/site-images';
 
-export const metadata: Metadata = {
-  title: 'Professores',
-  description: `Equipe de professores da ${site.name}.`,
-  alternates: { canonical: '/professores' },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Professores de Jiu-Jitsu',
+  description: `Conheça a equipe de professores da ${site.name}, em Curitiba: trajetória, conquistas e a mensagem de cada um para quem quer começar no Jiu-Jitsu.`,
+  path: '/professores',
+});
 
 export default async function ProfessoresPage() {
   const images = await getSiteImages();
