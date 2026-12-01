@@ -2,6 +2,7 @@ import type { StaticImageData } from 'next/image';
 import schoolLogo from '@/assets/marca/logo-escola-jda.png';
 import unitPhoto from '@/assets/home/unidade-turma-tatame.webp';
 import flavioPhoto from '@/assets/professores/flavio-souza.webp';
+import renanPhoto from '@/assets/professores/renan-antunes-de-sa.webp';
 import premiumSeal from '@/assets/selo-escola-premium-2026.jpg';
 import { site } from '@/config/site';
 import { history } from './history';
@@ -27,6 +28,10 @@ const instructorPhotos: Record<string, { src: StaticImageData; alt: string }> = 
   'flavio-souza': {
     src: flavioPhoto,
     alt: 'Professor Flávio Souza sentado à beira do tatame, de kimono branco da Gracie Barra, olhando para cima',
+  },
+  'renan-antunes-de-sa': {
+    src: renanPhoto,
+    alt: 'Professor Renan Antunes de Sá de kimono branco da Gracie Barra e faixa preta, em pé na área de luta de um campeonato',
   },
 };
 
