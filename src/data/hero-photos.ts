@@ -3,7 +3,6 @@ import turmaTatame from '@/assets/home/topo-1-turma-tatame.webp';
 import femininoTatame from '@/assets/home/topo-2-feminino-tatame.webp';
 import femininoGrupo from '@/assets/home/topo-3-feminino-grupo.webp';
 import professores from '@/assets/home/topo-4-professores-faixas-pretas.webp';
-import confraternizacao from '@/assets/home/topo-5-confraternizacao.webp';
 
 /**
  * Carrossel de fotos no fundo do topo da página inicial (enviadas pelo cliente em 27/11/2026).
@@ -21,5 +20,4 @@ export const heroPhotos: HeroPhoto[] = [
   { src: femininoTatame, alt: 'Encontro feminino: alunas de kimono sentadas no tatame da academia' },
   { src: femininoGrupo, alt: 'Alunas da academia de kimono, em frente ao retrato do Mestre Carlos Gracie Jr.' },
   { src: professores, alt: 'Professores e faixas pretas da unidade em frente à placa Gracie Barra Jardim das Américas', position: 'center 55%' },
-  { src: confraternizacao, alt: 'Confraternização de alunos, professores e famílias da academia', position: 'center 58%' },
 ];

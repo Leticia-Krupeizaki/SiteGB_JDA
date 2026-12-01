@@ -1,6 +1,7 @@
 import type { StaticImageData } from 'next/image';
 import schoolLogo from '@/assets/marca/logo-escola-jda.png';
 import unitPhoto from '@/assets/home/unidade-turma-tatame.webp';
+import beyondMatPhoto from '@/assets/programas/alem-do-tatame-confraternizacao.webp';
 import flavioPhoto from '@/assets/professores/flavio-souza.webp';
 import renanPhoto from '@/assets/professores/renan-antunes-de-sa.webp';
 import premiumSeal from '@/assets/selo-escola-premium-2026.jpg';
@@ -52,7 +53,10 @@ export const siteImageSlots: SiteImageSlot[] = [
   {
     key: 'programas-alem-do-tatame',
     hint: 'Programas, abaixo de "Muito além do tatame". Horizontal, cortada em 4:3 (até 1600 px).',
-    image: null,
+    image: {
+      src: beyondMatPhoto,
+      alt: 'Confraternização de alunos, professores e famílias da academia, com adultos e crianças reunidos em frente a uma casa',
+    },
   },
   ...instructors.map((instructor) => ({
     key: `professor-${instructor.id}`,
