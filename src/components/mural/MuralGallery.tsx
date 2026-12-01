@@ -74,9 +74,8 @@ export function MuralGallery({ posts: allPosts }: { posts: MuralPost[] }) {
       )}
 
       <PhotoLightbox
-        post={open === null ? null : (posts[open] ?? null)}
-        index={open ?? 0}
-        total={posts.length}
+        posts={posts}
+        index={open !== null && posts[open] ? open : null}
         onClose={() => setOpen(null)}
         onNavigate={(delta) => setOpen((i) => (i === null ? i : (i + delta + posts.length) % posts.length))}
       />
