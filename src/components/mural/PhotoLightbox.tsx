@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { CloseIcon } from '@/components/ui/icons';
-import { categoryLabel } from '@/data/mural';
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from '@/components/ui/icons';
 import type { MuralPost } from '@/types/mural';
 import { MuralPhoto } from './MuralPhoto';
+
+const iconButton =
+  'focus-ring absolute grid h-14 w-14 place-items-center text-gb-white drop-shadow-[0_1px_3px_rgb(0_0_0/0.8)] transition-transform hover:scale-125';
 
 type Props = {
   post: MuralPost | null;
@@ -43,34 +45,29 @@ export function PhotoLightbox({ post, index, total, onClose, onNavigate }: Props
       className="m-auto w-[min(56rem,calc(100vw-2rem))] bg-transparent p-0 backdrop:bg-gb-ink/90"
     >
       {post && (
-        <figure className="bg-gb-white">
-          <div className="flex max-h-[70vh] justify-center overflow-hidden bg-gb-ink">
-            <div className="w-full" style={{ maxWidth: `calc(70vh * ${post.width / post.height})` }}>
-              <MuralPhoto post={post} sizes="(min-width: 56rem) 56rem, 100vw" />
-            </div>
+        // Só a foto (pedido do cliente, 01/12/2026): setas nas laterais e "X" no canto, sem
+        // texto à vista. Os nomes dos botões e a posição ficam para leitores de tela.
+        <div className="relative flex max-h-[85vh] justify-center bg-gb-ink">
+          <div className="w-full" style={{ maxWidth: `calc(85vh * ${post.width / post.height})` }}>
+            <MuralPhoto post={post} sizes="(min-width: 56rem) 56rem, 100vw" />
           </div>
-          <figcaption className="flex flex-wrap items-center justify-between gap-3 p-4">
-            <span className="min-w-0">
-              <span className="font-display text-xl font-bold uppercase">{categoryLabel[post.category]}</span>
-              <span className="ml-3 text-sm text-gb-mute tabular-nums">
-                {index + 1} de {total}
-              </span>
-              {post.caption && <span className="mt-1 block">{post.caption}</span>}
-              {post.studentName && <span className="mt-1 block text-sm text-gb-mute">Enviada por {post.studentName}</span>}
-            </span>
-            <span className="flex gap-2">
-              <button type="button" onClick={() => onNavigate(-1)} className="focus-ring min-h-11 border-2 border-gb-ink px-4 font-display font-semibold uppercase">
-                Anterior
+          <p className="sr-only" aria-live="polite">
+            Foto {index + 1} de {total}
+          </p>
+          <button type="button" onClick={onClose} aria-label="Fechar" className={`${iconButton} top-3 right-3`}>
+            <CloseIcon className="h-8 w-8" strokeWidth={2.5} />
+          </button>
+          {total > 1 && (
+            <>
+              <button type="button" onClick={() => onNavigate(-1)} aria-label="Foto anterior" className={`${iconButton} top-1/2 left-3 -translate-y-1/2`}>
+                <ChevronLeftIcon className="h-11 w-11" strokeWidth={2.5} />
               </button>
-              <button type="button" onClick={() => onNavigate(1)} className="focus-ring min-h-11 border-2 border-gb-ink px-4 font-display font-semibold uppercase">
-                Próxima
+              <button type="button" onClick={() => onNavigate(1)} aria-label="Próxima foto" className={`${iconButton} top-1/2 right-3 -translate-y-1/2`}>
+                <ChevronRightIcon className="h-11 w-11" strokeWidth={2.5} />
               </button>
-              <button type="button" onClick={onClose} className="focus-ring inline-flex min-h-11 items-center gap-1 bg-gb-ink px-4 font-display font-semibold uppercase text-gb-white">
-                <CloseIcon className="h-4 w-4" /> Fechar
-              </button>
-            </span>
-          </figcaption>
-        </figure>
+            </>
+          )}
+        </div>
       )}
     </dialog>
   );
