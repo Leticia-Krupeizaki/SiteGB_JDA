@@ -1,6 +1,7 @@
 import type { StaticImageData } from 'next/image';
 import schoolLogo from '@/assets/marca/logo-escola-jda.png';
 import unitPhoto from '@/assets/home/unidade-turma-tatame.webp';
+import flavioPhoto from '@/assets/professores/flavio-souza.webp';
 import premiumSeal from '@/assets/selo-escola-premium-2026.jpg';
 import { site } from '@/config/site';
 import { history } from './history';
@@ -19,6 +20,14 @@ export type SiteImageSlot = {
   /** Onde aparece e qual formato usar. */
   hint: string;
   image: null | { src: StaticImageData; alt: string };
+};
+
+/** Fotos dos professores (src/assets/professores/), pelo `id` em src/data/instructors.ts. */
+const instructorPhotos: Record<string, { src: StaticImageData; alt: string }> = {
+  'flavio-souza': {
+    src: flavioPhoto,
+    alt: 'Professor Flávio Souza sentado à beira do tatame, de kimono branco da Gracie Barra, olhando para cima',
+  },
 };
 
 export const siteImageSlots: SiteImageSlot[] = [
@@ -43,7 +52,7 @@ export const siteImageSlots: SiteImageSlot[] = [
   ...instructors.map((instructor) => ({
     key: `professor-${instructor.id}`,
     hint: `Professores, ${instructor.name}. Retrato vertical, de preferência de kimono, com o professor centralizado (até 1200 px).`,
-    image: null,
+    image: instructorPhotos[instructor.id] ?? null,
   })),
   ...legacyWall.map((master) => ({
     key: `legado-${master.id}`,
