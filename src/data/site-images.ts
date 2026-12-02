@@ -3,7 +3,9 @@ import schoolLogo from '@/assets/marca/logo-escola-jda.png';
 import unitPhoto from '@/assets/home/unidade-turma-fim-de-aula.webp';
 import beyondMatPhoto from '@/assets/programas/alem-do-tatame-confraternizacao.webp';
 import flavioPhoto from '@/assets/professores/flavio-souza.webp';
+import flavioTrajectoryPhoto from '@/assets/professores/flavio-souza-trajetoria.webp';
 import renanPhoto from '@/assets/professores/renan-antunes-de-sa.webp';
+import renanTrajectoryPhoto from '@/assets/professores/renan-antunes-de-sa-trajetoria.webp';
 import premiumSeal from '@/assets/selo-escola-premium-2026.jpg';
 import { site } from '@/config/site';
 import { history } from './history';
@@ -36,6 +38,21 @@ const instructorPhotos: Record<string, { src: StaticImageData; alt: string }> = 
   },
 };
 
+/**
+ * Segunda foto de cada professor: aparece no painel da trajetória (computador), no
+ * lugar de repetir a foto do card. Sem ela, o painel usa a foto do card.
+ */
+const instructorTrajectoryPhotos: Record<string, { src: StaticImageData; alt: string }> = {
+  'flavio-souza': {
+    src: flavioTrajectoryPhoto,
+    alt: 'Professor Flávio Souza de kimono branco e faixa preta, sorrindo enquanto segura a manga do kimono azul de um aluno no treino',
+  },
+  'renan-antunes-de-sa': {
+    src: renanTrajectoryPhoto,
+    alt: 'Professor Renan Antunes de Sá de kimono azul da Gracie Barra e faixa preta, em movimento no treino',
+  },
+};
+
 export const siteImageSlots: SiteImageSlot[] = [
   {
     key: 'home-unidade',
@@ -62,6 +79,11 @@ export const siteImageSlots: SiteImageSlot[] = [
     key: `professor-${instructor.id}`,
     hint: `Professores, ${instructor.name}. Retrato vertical, de preferência de kimono, com o professor centralizado (até 1200 px).`,
     image: instructorPhotos[instructor.id] ?? null,
+  })),
+  ...instructors.map((instructor) => ({
+    key: `professor-${instructor.id}-trajetoria`,
+    hint: `Professores, ${instructor.name}, painel da trajetória (computador). Outra foto vertical do professor, diferente da do card (até 1200 px).`,
+    image: instructorTrajectoryPhotos[instructor.id] ?? null,
   })),
   ...legacyWall.map((master) => ({
     key: `legado-${master.id}`,

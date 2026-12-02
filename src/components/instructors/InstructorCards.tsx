@@ -140,7 +140,7 @@ export function InstructorCards({ instructors }: { instructors: InstructorCardDa
                 {/* Foto grande com o nome (só no computador). */}
                 <div className="relative hidden flex-col justify-end overflow-hidden bg-gb-ink lg:flex">
                   <span className="absolute inset-0 block">
-                    <Portrait photo={instructor.photo} sizes="400px" />
+                    <Portrait photo={instructor.trajectoryPhoto ?? instructor.photo} sizes="400px" />
                   </span>
                   <span aria-hidden className="absolute inset-x-0 bottom-0 block h-2/3 bg-gradient-to-t from-gb-ink via-gb-ink/85 to-transparent" />
                   <div className="relative p-6">

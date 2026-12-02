@@ -5,7 +5,8 @@ import { SitePhoto } from '@/components/ui/SitePhoto';
 import type { Instructor } from '@/data/instructors';
 import type { SiteImage } from '@/lib/content/site-images';
 
-export type InstructorCardData = Instructor & { photo: SiteImage | null };
+/** `trajectoryPhoto`: outra foto, mostrada no painel da trajetória (sem ela, repete a do card). */
+export type InstructorCardData = Instructor & { photo: SiteImage | null; trajectoryPhoto: SiteImage | null };
 
 /**
  * Abre/fecha pelo toque (um card por vez). Mouse de verdade não usa o clique: quem

@@ -16,8 +16,13 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function ProfessoresPage() {
   const images = await getSiteImages();
-  // Só o que o componente do navegador usa (foto em src/data/site-images.ts, chave `professor-<id>`).
-  const cards = instructors.map((instructor) => ({ ...instructor, photo: images[`professor-${instructor.id}`] ?? null }));
+  // Só o que o componente do navegador usa (fotos em src/data/site-images.ts: `professor-<id>` no
+  // card e `professor-<id>-trajetoria` no painel da trajetória).
+  const cards = instructors.map((instructor) => ({
+    ...instructor,
+    photo: images[`professor-${instructor.id}`] ?? null,
+    trajectoryPhoto: images[`professor-${instructor.id}-trajetoria`] ?? null,
+  }));
 
   return (
     <>
