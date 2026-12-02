@@ -1,11 +1,14 @@
 import type { StaticImageData } from 'next/image';
-import turmaTatame from '@/assets/home/topo-1-turma-tatame.webp';
-import femininoTatame from '@/assets/home/topo-2-feminino-tatame.webp';
+import adultosTatame from '@/assets/home/topo-adultos-tatame.webp';
 import femininoGrupo from '@/assets/home/topo-3-feminino-grupo.webp';
-import professores from '@/assets/home/topo-4-professores-faixas-pretas.webp';
+import aulaInfantil from '@/assets/home/topo-aula-infantil.webp';
+import turmaAdultos from '@/assets/home/topo-turma-adultos.webp';
+import turmaInfantil from '@/assets/home/topo-turma-infantil.webp';
+import turmaNoite from '@/assets/home/topo-turma-noite.webp';
+import turmaToda from '@/assets/home/topo-turma-toda.webp';
 
 /**
- * Carrossel de fotos no fundo do topo da página inicial (enviadas pelo cliente em 27/11/2026).
+ * Carrossel de fotos no fundo do topo da página inicial (fotos enviadas pelo cliente).
  * As fotos trocam sozinhas, na ordem abaixo, escurecidas atrás do texto.
  *
  * Para incluir uma foto: salve em src/assets/home/ (JPG ou WebP, horizontal de
@@ -16,8 +19,11 @@ import professores from '@/assets/home/topo-4-professores-faixas-pretas.webp';
 export type HeroPhoto = { src: StaticImageData; alt: string; position?: string };
 
 export const heroPhotos: HeroPhoto[] = [
-  { src: turmaTatame, alt: 'Turma da Gracie Barra Jardim das Américas reunida no tatame, de kimonos azuis e brancos' },
-  { src: femininoTatame, alt: 'Encontro feminino: alunas de kimono sentadas no tatame da academia' },
+  { src: adultosTatame, alt: 'Alunos e professor da Gracie Barra Jardim das Américas, de kimonos azuis e brancos, abraçados no tatame', position: 'center 40%' },
   { src: femininoGrupo, alt: 'Alunas da academia de kimono, em frente ao retrato do Mestre Carlos Gracie Jr.' },
-  { src: professores, alt: 'Professores e faixas pretas da unidade em frente à placa Gracie Barra Jardim das Américas', position: 'center 55%' },
+  { src: aulaInfantil, alt: 'Professores conduzindo a aula infantil, com as crianças sentadas no tatame', position: '28% center' },
+  { src: turmaAdultos, alt: 'Turma de adultos reunida no tatame em frente ao retrato do Mestre Carlos Gracie Jr.', position: 'center 35%' },
+  { src: turmaInfantil, alt: 'Turma infantil com os professores no tatame, em frente ao retrato do Mestre Carlos Gracie Jr.', position: 'center 40%' },
+  { src: turmaNoite, alt: 'Turma de adultos sorrindo no fim do treino, sentada no tatame' },
+  { src: turmaToda, alt: 'Turma da academia reunida no tatame no fim da aula', position: 'center 30%' },
 ];
