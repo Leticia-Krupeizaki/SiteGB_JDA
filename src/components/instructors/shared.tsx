@@ -28,10 +28,14 @@ export function useTapToggle() {
   };
 }
 
-/** Foto do professor ou espaço reservado (span: fica dentro de <button>). */
+/**
+ * Foto do professor ou espaço reservado (span: fica dentro de <button>). A foto é
+ * ancorada no topo (`object-top`): quando a foto é mais alta que o card (ex.: corpo
+ * inteiro, no celular), o corte é feito embaixo e a cabeça sempre aparece.
+ */
 export function Portrait({ photo, sizes, className = '' }: { photo: SiteImage | null; sizes: string; className?: string }) {
   if (photo) {
-    return <SitePhoto image={photo} sizes={sizes} className={`h-full w-full object-cover transition-transform duration-700 ease-out ${className}`} />;
+    return <SitePhoto image={photo} sizes={sizes} className={`h-full w-full object-cover object-top transition-transform duration-700 ease-out ${className}`} />;
   }
   return (
     <span className="flex h-full w-full items-start bg-gb-ink bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.05)_0_1px,transparent_1px_10px)]">

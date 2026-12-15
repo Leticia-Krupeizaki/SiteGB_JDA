@@ -37,32 +37,25 @@ export default async function HomePage() {
       {/* Quem somos */}
       <section aria-labelledby="quem-somos" className="pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16">
         {/*
-         * Foto da turma em faixa larga. No computador o título fica por cima, sobre um
-         * degradê escuro; no celular a foto aparece inteira e o título vem logo abaixo.
+         * Foto da turma, sempre inteira (sem corte), com o título logo abaixo. No
+         * computador a largura fica limitada para a foto não passar da altura da tela.
          * Clicar na foto amplia (ExpandablePhoto).
          */}
-        <div className="relative lg:h-[36rem]">
-          {unitPhoto ? (
-            <ExpandablePhoto
-              image={unitPhoto}
-              sizes="100vw"
-              className="w-full lg:absolute lg:inset-0 lg:h-full"
-              imageClassName="h-auto w-full lg:h-full lg:object-cover lg:object-top"
-            />
-          ) : (
-            <PhotoPlaceholder label="Foto da unidade a definir" className="aspect-[16/7] w-full lg:absolute lg:inset-0 lg:aspect-auto lg:h-full" />
-          )}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_top,rgb(0_0_0/0.85),rgb(0_0_0/0.35)_45%,transparent_70%)] lg:block"
-          />
-          <Container className="pt-10 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:pt-0 lg:pb-14">
+        <div>
+          <div className="lg:mx-auto lg:max-w-6xl lg:px-8">
+            {unitPhoto ? (
+              <ExpandablePhoto image={unitPhoto} sizes="(min-width: 1152px) 1088px, 100vw" className="w-full" imageClassName="h-auto w-full" />
+            ) : (
+              <PhotoPlaceholder label="Foto da unidade a definir" className="aspect-[16/7] w-full" />
+            )}
+          </div>
+          <Container className="pt-10 lg:pt-12">
             <div className="max-w-3xl">
               <span aria-hidden className="mb-5 block h-1 w-16 bg-gb-red" />
-              <h2 id="quem-somos" className="font-display text-4xl leading-none font-bold text-balance uppercase sm:text-5xl lg:text-6xl lg:text-gb-white">
+              <h2 id="quem-somos" className="font-display text-4xl leading-none font-bold text-balance uppercase sm:text-5xl lg:text-6xl">
                 Somos {site.name}
               </h2>
-              <p className="mt-4 font-display text-2xl font-bold text-balance text-gb-red uppercase sm:text-3xl lg:text-gb-white/90">
+              <p className="mt-4 font-display text-2xl font-bold text-balance text-gb-red uppercase sm:text-3xl">
                 {about.lead}
               </p>
             </div>
